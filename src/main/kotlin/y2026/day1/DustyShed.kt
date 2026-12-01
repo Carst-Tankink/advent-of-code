@@ -4,9 +4,7 @@ import util.Solution
 import util.product
 
 class DustyShed(fileName: String?) : Solution<Int, Int>(fileName) {
-    override fun parse(line: String): Int {
-        return line.toInt()
-    }
+    override fun parse(line: String): Int = line.toInt()
 
     override fun solve1(data: List<Int>): Int = data.sortedProduct { -it.value }
 
