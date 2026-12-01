@@ -18,7 +18,7 @@ private fun getCurrentDayAndYear(override: Pair<Int, Int>? = null): Pair<Int, In
 }
 
 private fun getConstructorOfDay(year: Int, day: Int): Constructor<out Solution<*, *>> {
-    val reflections = Reflections("y$year/day$day")
+    val reflections = Reflections("y$year.day$day")
     return reflections.getSubTypesOf(Solution::class.java).first().getConstructor(String::class.java)
 }
 
