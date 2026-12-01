@@ -1,11 +1,10 @@
-package day1
+package y2025.day1
 
-import y2025.day1.SecretEntrance
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 class SecretEntranceTest {
-    private val day1Folder = "/day1"
+    private val day1Folder = "/y2025/day1"
 
     private val sample1 = SecretEntrance("$day1Folder/sample1")
 

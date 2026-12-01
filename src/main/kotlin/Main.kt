@@ -6,7 +6,7 @@ import kotlin.time.measureTime
 
 fun main() {
     val (day, year) = getCurrentDayAndYear()
-    solveDay(day) { s ->
+    solveDay(year, day) { s ->
         val solver = getConstructorOfDay(year, day).newInstance(s)
         solver
     }
@@ -22,8 +22,8 @@ private fun getConstructorOfDay(year: Int, day: Int): Constructor<out Solution<*
     return reflections.getSubTypesOf(Solution::class.java).first().getConstructor(String::class.java)
 }
 
-private fun <I, S> solveDay(day: Int, constructor: (String) -> Solution<I, S>) {
-    val dayPrefix = "/day$day/"
+private fun <I, S> solveDay(year: Int, day: Int, constructor: (String) -> Solution<I, S>) {
+    val dayPrefix = "/y$year/day$day/"
     constructor("${dayPrefix}sample1")
     constructor("${dayPrefix}sample2")
     val input = constructor("${dayPrefix}input")

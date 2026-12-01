@@ -1,11 +1,10 @@
-package day2
+package y2025.day2
 
-import y2025.day2.GiftShop
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 class GiftShopTest {
-    private val day2Folder = "/day2"
+    private val day2Folder = "/y2025/day2"
 
     private val sample1 = GiftShop("$day2Folder/sample1")
 

@@ -1,11 +1,10 @@
-package day4
+package y2025.day4
 
-import y2025.day4.PrintingDepartment
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 
 class PrintingDepartmentTest {
-    val sample1 = PrintingDepartment("/day4/sample1")
+    val sample1 = PrintingDepartment("/y2025/day4/sample1")
 
     @Test
     fun sample1star1() {
