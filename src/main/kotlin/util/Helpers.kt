@@ -2,7 +2,9 @@
 
 package util
 
+import util.Helpers.Companion.pow
 import kotlin.math.abs
+import kotlin.math.sqrt
 
 sealed class Either<L, R>(val left: L?, val right: R?)
 class Left<L, R>(value: L) : Either<L, R>(left = value, right = null)
@@ -20,6 +22,7 @@ data class Point(val x: Long, val y: Long) {
     operator fun times(scalar: Int): Point {
         return this.copy(x = x * scalar, y = y * scalar)
     }
+
     fun getAllNeighbours(): List<Point> {
         val allPoints = listOf(
             Point(-1, -1), Point(0, -1), Point(1, -1),
@@ -42,13 +45,13 @@ data class Point(val x: Long, val y: Long) {
             )
         }
         return (
-            nonCardinal + listOf(
-                Point(0, -1),
-                Point(1, 0),
-                Point(0, 1),
-                Point(-1, 0),
-            )
-            ).map { dir -> this + dir }
+                nonCardinal + listOf(
+                    Point(0, -1),
+                    Point(1, 0),
+                    Point(0, 1),
+                    Point(-1, 0),
+                )
+                ).map { dir -> this + dir }
     }
 
     fun manhattanDistance(p2: Point): Long = abs(this.x - p2.x) + abs(this.y - p2.y)
@@ -66,6 +69,12 @@ data class Point3D(val x: Long, val y: Long, val z: Long) {
             Point3D(0, 0, -1),
         ).map { this + it }
     }
+
+    fun distance(other: Point3D): Double = sqrt(
+        pow(this.x - other.x, 2) +
+                pow(this.y - other.y, 2) +
+                pow(this.z - other.z, 2).toDouble()
+    )
 }
 
 typealias Grid<T> = Map<Point, T>
@@ -115,6 +124,7 @@ class Helpers {
         fun Long.toDigits(): List<Int> {
             return this.toString().map { it.digitToInt() }
         }
+
         fun <T> List<List<T>>.toGrid(): Grid<T> {
             return this.mapIndexed { y, line ->
                 line.mapIndexed { x, t ->
@@ -174,6 +184,18 @@ class Helpers {
 fun List<Int>.product(): Int = this.fold(1) { acc, entry -> acc * entry }
 fun List<Long>.product(): Long = this.fold(1L) { acc, entry -> acc * entry }
 
+fun <T> List<T>.combinations(): List<Pair<T, T>> {
+    tailrec fun combinations(acc: List<Pair<T, T>>, remaining: List<T>): List<Pair<T, T>> {
+        return if (remaining.isEmpty()) acc else {
+            val head = remaining.first()
+            val tail = remaining.drop(1)
+
+            combinations(acc + tail.map{Pair(head, it)}, tail)
+        }
+    }
+
+    return combinations(emptyList(), this)
+}
 tailrec fun <T> List<T?>.accumulateToGroups(
     remaining: List<T?> = this,
     current: List<T> = emptyList(),
