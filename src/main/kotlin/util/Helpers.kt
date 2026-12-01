@@ -171,6 +171,9 @@ class Helpers {
     }
 }
 
+fun List<Int>.product(): Int = this.fold(1) { acc, entry -> acc * entry }
+fun List<Long>.product(): Long = this.fold(1L) { acc, entry -> acc * entry }
+
 tailrec fun <T> List<T?>.accumulateToGroups(
     remaining: List<T?> = this,
     current: List<T> = emptyList(),

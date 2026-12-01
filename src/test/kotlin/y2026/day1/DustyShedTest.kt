@@ -14,4 +14,9 @@ class DustyShedTest {
             assertEquals(186276, sample1.star1())
         }
 
+        @Test
+        fun sampleStar2() {
+                assertEquals(193050, sample1.star2())
+        }
+
 }
