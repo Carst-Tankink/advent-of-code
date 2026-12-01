@@ -1,5 +1,6 @@
 package day3
 
+import y2025.day3.Lobby
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 

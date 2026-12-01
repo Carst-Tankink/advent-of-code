@@ -1,4 +1,4 @@
-package day2
+package y2025.day2
 
 import util.Helpers.Companion.toDigits
 import util.Solution

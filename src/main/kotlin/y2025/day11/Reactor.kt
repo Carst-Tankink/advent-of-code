@@ -1,4 +1,4 @@
-package day11
+package y2025.day11
 
 import util.Solution
 

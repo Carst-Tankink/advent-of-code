@@ -1,5 +1,6 @@
 package day5
 
+import y2025.day5.Cafeteria
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 

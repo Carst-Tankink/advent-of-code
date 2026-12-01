@@ -1,9 +1,7 @@
-package day1
+package y2025.day1
 
 import util.Solution
-import kotlin.math.abs
 import kotlin.math.absoluteValue
-import kotlin.math.sign
 
 class SecretEntrance(fileName: String?) : Solution<Int, Int>(fileName) {
     override fun parse(line: String): Int {

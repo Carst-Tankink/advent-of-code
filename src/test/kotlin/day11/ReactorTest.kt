@@ -1,5 +1,6 @@
 package day11
 
+import y2025.day11.Reactor
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 

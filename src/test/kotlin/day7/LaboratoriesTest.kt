@@ -1,5 +1,6 @@
 package day7
 
+import y2025.day7.Laboratories
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 

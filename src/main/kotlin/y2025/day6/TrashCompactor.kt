@@ -1,4 +1,4 @@
-package day6
+package y2025.day6
 
 import util.Helpers.Companion.transpose
 import util.Solution

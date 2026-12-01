@@ -1,5 +1,6 @@
 package day6
 
+import y2025.day6.TrashCompactor
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 

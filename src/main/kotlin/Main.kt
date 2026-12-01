@@ -5,19 +5,20 @@ import java.time.LocalDateTime
 import kotlin.time.measureTime
 
 fun main() {
-    val day = getCurrentDay()
+    val (day, year) = getCurrentDayAndYear()
     solveDay(day) { s ->
-        val solver = getConstructorOfDay(day).newInstance(s)
+        val solver = getConstructorOfDay(year, day).newInstance(s)
         solver
     }
 }
 
-private fun getCurrentDay(override: Int? = null): Int {
-    return override ?: LocalDateTime.now().dayOfMonth
+private fun getCurrentDayAndYear(override: Pair<Int, Int>? = null): Pair<Int, Int> {
+    val now = LocalDateTime.now()
+    return override ?: Pair(now.dayOfMonth, now.year)
 }
 
-private fun getConstructorOfDay(day: Int): Constructor<out Solution<*, *>> {
-    val reflections = Reflections("day$day")
+private fun getConstructorOfDay(year: Int, day: Int): Constructor<out Solution<*, *>> {
+    val reflections = Reflections("y$year/day$day")
     return reflections.getSubTypesOf(Solution::class.java).first().getConstructor(String::class.java)
 }
 

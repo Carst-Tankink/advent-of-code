@@ -1,4 +1,4 @@
-package day4
+package y2025.day4
 
 import util.Grid
 import util.Helpers.Companion.toGrid

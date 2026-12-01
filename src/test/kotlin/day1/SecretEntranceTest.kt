@@ -1,5 +1,6 @@
 package day1
 
+import y2025.day1.SecretEntrance
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 

@@ -1,5 +1,6 @@
 package day2
 
+import y2025.day2.GiftShop
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 

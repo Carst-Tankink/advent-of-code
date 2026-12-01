@@ -1,4 +1,4 @@
-package day3
+package y2025.day3
 
 import util.Helpers.Companion.pow
 import util.Solution

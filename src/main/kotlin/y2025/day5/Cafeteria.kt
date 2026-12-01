@@ -1,4 +1,4 @@
-package day5
+package y2025.day5
 
 import util.Solution
 import kotlin.math.max
