@@ -9,6 +9,11 @@ class PlaygroundTest {
 
     @Test
     fun sampleStar1() {
-        assertEquals(40, sample.star1())
+        assertEquals(40, sample.solution(sample.data, 10))
+    }
+
+    @Test
+    fun sampleStar2() {
+        assertEquals(25272, sample.star2())
     }
 }
