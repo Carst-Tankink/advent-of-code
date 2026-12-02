@@ -32,8 +32,10 @@ class FulminatingFarmland(fileName: String?) : Solution<String, Long>(fileName) 
 
     override fun solve2(data: List<String>): Long {
         val input = data.first()
-        val occurences: Map<Char, Int> = input.groupingBy { it }.eachCount()
-        fun seedList(character: Char): List<Char> = List(occurences[character] ?: 0) { character }
+        val occurrences: Map<Char, Int> = input.groupingBy { it }.eachCount()
+
+
+        fun seedList(character: Char): List<Char> = List(occurrences[character] ?: 0) { character }
 
         val newList =
             buildList {
@@ -44,6 +46,7 @@ class FulminatingFarmland(fileName: String?) : Solution<String, Long>(fileName) 
                 addAll(seedList('y'))
                 addAll(seedList('o'))
             }.joinToString("")
+
 
         return countSteps(newList)
     }
