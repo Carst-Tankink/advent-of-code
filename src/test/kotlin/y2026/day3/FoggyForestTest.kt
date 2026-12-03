@@ -19,4 +19,12 @@ class FoggyForestTest {
 
         assertEquals(30, FoggyForest("/y2026/day3/size30").star1())
     }
+
+    @Test
+    fun `fun star2`() {
+        assertEquals(1, FoggyForest("/y2026/day3/star2/sample1").star2())
+        assertEquals(1, FoggyForest("/y2026/day3/star2/sample2").star2())
+        assertEquals(6, FoggyForest("/y2026/day3/star2/sample3").star2())
+        assertEquals(196, FoggyForest("/y2026/day3/star2/sample4").star2())
+    }
 }
