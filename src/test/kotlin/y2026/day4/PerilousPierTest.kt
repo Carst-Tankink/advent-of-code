@@ -5,15 +5,7 @@ import org.junit.jupiter.api.Test
 
 class PerilousPierTest {
 
-    val sample1 = PerilousPier("y2026/day4/sample")
-
-    @Test
-    fun testMatcher() {
-        assertTrue(sample1.matches("rgb", "rgbrgbrgbr"))
-        assertTrue(sample1.matches("vr", "?rv"))
-        assertTrue(sample1.matches("bvbg", "??bg?v??"))
-        assertTrue(sample1.matches("b", "??????"))
-    }
+    val sample1 = PerilousPier("/y2026/day4/sample")
 
     @Test
     fun testMatcherLength() {
@@ -23,5 +15,8 @@ class PerilousPierTest {
         assertEquals(1, sample1.matcherLength("???"))
     }
 
-
+    @Test
+    fun star2() {
+        assertEquals(16, sample1.star2())
+    }
 }

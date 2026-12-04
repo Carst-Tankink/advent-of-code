@@ -2,50 +2,55 @@ package y2026.day4
 
 import util.Solution
 
-class PerilousPier(fileName: String?) : Solution<String, Long>(fileName) {
+class PerilousPier(fileName: String?) : Solution<String, Int>(fileName) {
     override fun parse(line: String): String = line
 
-    override fun solve1(data: List<String>): Long {
+    override fun solve1(data: List<String>): Int {
         return data.sumOf {
             matcherLength(it)
         }
     }
 
-    fun matcherLength(line: String): Long {
-        val charsInLine = line.toSet().filter { it != '?' }
-        fun buildPattern(pattern: String, remaining: String): Int {
-            return if (matches(pattern, line)) pattern.length else {
-                val head = remaining.first()
-                val tail = remaining.drop(1)
-                if (head == '?') {
-                    charsInLine.minOf {
-                        buildPattern(pattern + it, tail)
+    override fun solve2(data: List<String>): Int {
+        return matcherLength(data.joinToString(""))
+    }
+
+    fun matcherLength(line: String): Int = (1..line.length).first { size ->
+        val pattern = List(size) { '?' }
+        tailrec fun canMatch(pattern: List<Char>, l: List<String>): Boolean {
+
+            return if (l.isEmpty()) true else {
+                val head = l.first().toList()
+
+                tailrec fun matchPairs(
+                    pattern: List<Char>,
+                    pairs: List<Pair<IndexedValue<Char>, Char>>
+                ): Pair<Boolean, List<Char>> {
+                    return if (pairs.isEmpty()) true to pattern else {
+                        val (patternHead, listHead) = pairs.first()
+
+                        when {
+                            listHead == '?' -> matchPairs(pattern, pairs.drop(1))
+                            patternHead.value == '?' -> {
+                                val newPattern =
+                                    pattern.mapIndexed { index, ch -> if (index == patternHead.index) listHead else ch }
+                                matchPairs(newPattern, pairs.drop(1))
+                            }
+
+                            patternHead.value == listHead -> matchPairs(pattern, pairs.drop(1))
+                            patternHead.value != listHead -> false to pattern
+                            else -> error("Unexpected combination ${pairs.first()}")
+                        }
+
                     }
-                } else {
-                    buildPattern(pattern + head, tail)
                 }
+
+                val (valid, newPattern) = matchPairs(pattern, pattern.withIndex().zip(head))
+                if (valid) canMatch(newPattern, l.drop(1)) else false
             }
         }
-        return if (charsInLine.isEmpty()) 1 else {
-            buildPattern("", line).toLong()
-        }
 
+        canMatch(pattern, line.chunked(size))
     }
 
-    tailrec fun matches(pattern: String, line: String): Boolean {
-        return when {
-            pattern.isEmpty() -> false
-            line.isEmpty() -> true
-            else -> {
-                val head = line.first()
-                val patternHead = pattern.first()
-                if (head == '?' || head == patternHead) matches(pattern.drop(1) + patternHead, line.drop(1)) else
-                    false
-            }
-        }
-    }
-
-    override fun solve2(data: List<String>): Long {
-        TODO("Not yet implemented")
-    }
 }
