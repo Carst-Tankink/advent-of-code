@@ -16,16 +16,17 @@ class PerilousPier(fileName: String?) : Solution<String, Int>(fileName) {
     }
 
     fun matcherLength(line: String): Int = (1..line.length).first { size ->
-        val pattern = List(size) { '?' }
-        tailrec fun canMatch(pattern: List<Char>, l: List<String>): Boolean {
+        val pattern = "?".repeat(size)
+
+        tailrec fun canMatch(pattern: String, l: List<String>): Boolean {
 
             return if (l.isEmpty()) true else {
                 val head = l.first().toList()
 
                 tailrec fun matchPairs(
-                    pattern: List<Char>,
+                    pattern: String,
                     pairs: List<Pair<IndexedValue<Char>, Char>>
-                ): Pair<Boolean, List<Char>> {
+                ): Pair<Boolean, String> {
                     return if (pairs.isEmpty()) true to pattern else {
                         val (patternHead, listHead) = pairs.first()
 
@@ -33,7 +34,9 @@ class PerilousPier(fileName: String?) : Solution<String, Int>(fileName) {
                             listHead == '?' -> matchPairs(pattern, pairs.drop(1))
                             patternHead.value == '?' -> {
                                 val newPattern =
-                                    pattern.mapIndexed { index, ch -> if (index == patternHead.index) listHead else ch }
+                                    pattern
+                                        .mapIndexed { index, ch -> if (index == patternHead.index) listHead else ch }
+                                        .joinToString(separator = "")
                                 matchPairs(newPattern, pairs.drop(1))
                             }
 
