@@ -135,7 +135,7 @@ class Helpers {
                 .toMap()
         }
 
-        fun <T> printGrid(g: Grid<T>): String {
+        fun <T> printGrid(g: Grid<T>, nullValue: String? = null, separator: String = ""): String {
             val minY = g.minOf { it.key.y }
             val maxY = g.maxOf { it.key.y }
 
@@ -143,8 +143,8 @@ class Helpers {
             val maxX = g.maxOf { it.key.x }
 
             return (minY..maxY).joinToString("\n") { y ->
-                (minX..maxX).joinToString("") { x ->
-                    g[Point(x, y)].toString()
+                (minX..maxX).joinToString(separator) { x ->
+                    (g[Point(x, y)] ?: nullValue).toString()
                 }
             }
         }
