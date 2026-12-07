@@ -18,6 +18,27 @@ class ObscuredAirfield(fileName: String?) : Solution<List<Pair<Int, Int>>, Int>(
     }
 
     override fun solve1(data: List<List<Pair<Int, Int>>>): Int {
+        val grid =  untangleLights(data)
+        val middle = Point(grid.width() / 2, grid.height() / 2)
+        return grid[middle]!!
+    }
+
+    override fun solve2(data: List<List<Pair<Int, Int>>>): Int {
+        val grid =  untangleLights(data)
+
+        val loc2026 = grid.entries.find{it.value == 2026}!!.key
+
+        val flipped = Point(
+            (grid.width() - 1) - loc2026.x,
+            (grid.height() - 1) - loc2026.y
+        )
+
+        val translated = flipped + Point(20, 26)
+        println("${translated.x},${translated.y}")
+        return 42
+    }
+
+    private fun untangleLights(data: List<List<Pair<Int, Int>>>): Grid<Int> {
         val connections = data.flatten()
         val ids: Set<Int> = connections.flatMap { setOf(it.first, it.second) }.toSet()
         val adjacent: Map<Int, Set<Int>> = ids.associateWith {
@@ -94,12 +115,8 @@ class ObscuredAirfield(fileName: String?) : Solution<List<Pair<Int, Int>>, Int>(
             inner.toSet()
         )
 
-        val middle = Point(grid.width() / 2, grid.height() / 2)
+        return grid
 
-        return grid[middle]!!
-    }
 
-    override fun solve2(data: List<List<Pair<Int, Int>>>): Int {
-        TODO("Not yet implemented")
     }
 }
