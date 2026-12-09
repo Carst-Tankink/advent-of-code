@@ -40,6 +40,11 @@ class WordPass(fileName: String?) : Solution<Parameter, String>(fileName) {
     }
 
     override fun solve2(data: List<Parameter>): String {
-        TODO("Not yet implemented")
+        val seed = (data.first() as Seed).seed
+        val start = (data[1] as Start).start - 1 + 100000000000000
+        val length = (data[2] as Length).length
+
+
+        TODO()
     }
 }
