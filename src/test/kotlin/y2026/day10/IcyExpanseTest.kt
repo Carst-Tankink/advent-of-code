@@ -11,4 +11,10 @@ class IcyExpanseTest {
     fun sample1Star1() {
         assertEquals(48384, sample1.star1())
     }
+
+    @Test
+    fun sample1Star2() {
+        assertEquals(11424, sample1.star2())
+
+    }
 }
