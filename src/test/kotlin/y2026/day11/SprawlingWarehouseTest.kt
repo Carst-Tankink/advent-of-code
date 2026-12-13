@@ -11,4 +11,9 @@ class SprawlingWarehouseTest {
     fun sample1star1() {
         assertEquals(3545, sample.star1())
     }
+
+    @Test
+    fun sample1star2() {
+        assertEquals(40, sample.star2())
+    }
 }

@@ -54,6 +54,23 @@ class SprawlingWarehouse(fileName: String?) : Solution<Instruction, Long>(fileNa
     }
 
     override fun solve2(data: List<Instruction>): Long {
-        TODO("Not yet implemented")
+        val values = data.foldRight(setOf(2026L)) { (operation, operand, condition), acc ->
+            val previousValues = acc.flatMap { value ->
+                val previous = when (operation) {
+                    Operation.ADD -> value - operand
+                    Operation.SUBSTRACT -> operand - value
+                }
+
+                when {
+                    condition == null -> setOf(previous)
+                    isTrue(condition, previous) -> setOf(value, previous)
+                    else -> setOf(value)
+                }
+            }
+
+            previousValues.toSet()
+
+        }
+        return values.size.toLong()
     }
 }
