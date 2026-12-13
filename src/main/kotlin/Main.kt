@@ -5,7 +5,7 @@ import java.time.LocalDateTime
 import kotlin.time.measureTime
 
 fun main() {
-    val (day, year) = getCurrentDayAndYear()
+    val (day, year) = getCurrentDayAndYear(Pair(5, 2026))
     solveDay(year, day) { s ->
         val solver = getConstructorOfDay(year, day).newInstance(s)
         solver
