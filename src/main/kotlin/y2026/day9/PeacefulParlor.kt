@@ -49,7 +49,6 @@ class PeacefulParlor(fileName: String?) : Solution<List<Board>, Long>(fileName) 
         val pieces = Board.entries.filter { it != Board.OBSTRUCTION  && it != Board.DAMAGED }
 
         tailrec fun deducePieces(board: Grid<Board>): Grid<Board> {
-            println("Board\n${printGrid(board)}")
             val newPieces: Grid<Board> = board.entries.mapNotNull { (key, value) ->
                 if (value != Board.DAMAGED) null else {
                     val connectableNeighbours = key
@@ -59,9 +58,10 @@ class PeacefulParlor(fileName: String?) : Solution<List<Board>, Long>(fileName) 
                             (v != null) && connects(v, loc, key)
                         }.keys
 
-                    if (connectableNeighbours.size == 2) {
-                        val neighbour1 = connectableNeighbours.first()
-                        val neighbour2 = connectableNeighbours.drop(1).first()
+                    val connections = if (connectableNeighbours.size == 2) connectableNeighbours else connectableNeighbours.filter { board[it] != Board.DAMAGED }
+                    if (connectableNeighbours.size == 2 || connectableNeighbours.count { board[it] != Board.DAMAGED } == 2) {
+                        val neighbour1 = connections.first()
+                        val neighbour2 = connections.drop(1).first()
 
 
                         val piece = pieces.find {
@@ -84,8 +84,23 @@ class PeacefulParlor(fileName: String?) : Solution<List<Board>, Long>(fileName) 
 
         val finalBoard = deducePieces(data.toGrid())
 
+        return finalBoard.entries
+            .sumOf { (key: Point, value: Board) ->
+                val factor = 1 + key.y + key.x * 1000L
+                val time = when(value) {
+                    Board.OBSTRUCTION -> 0L
+                    Board.DAMAGED -> 0
+                    Board.VERTICAL -> 2
+                    Board.HORIZONTAL -> 3
+                    Board.CORNER_BR -> 5
+                    Board.CORNER_BL -> 7
+                    Board.CORNER_AR -> 11
+                    Board.CORNER_AL -> 13
+                }
 
-        TODO("Not yet implemented")
+                factor * time
+            }
+
     }
 
     override fun solve2(data: List<List<Board>>): Long {
