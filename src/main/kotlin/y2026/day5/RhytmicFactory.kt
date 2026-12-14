@@ -1,6 +1,5 @@
 package y2026.day5
 
-import util.Helpers.Companion.toDigits
 import util.Solution
 
 sealed interface Button
@@ -70,6 +69,18 @@ class RhythmicFactory(fileName: String?) : Solution<List<Button>, Long>(fileName
     }
 
     override fun solve2(data: List<List<Button>>): Long {
-        TODO("Not yet implemented")
+        val buttons = data.first()
+        tailrec fun search(todo: Set<Long>, seen: Set<Long>): Set<Long> {
+            return if (todo.isEmpty()) seen else {
+                val head = todo.first()
+                val tail = todo - head
+                val newStates = mashButtons(head, buttons)
+                    .filter { it <= 9999L }
+                    .filter { it !in seen }
+                search(tail + newStates, seen + newStates)
+            }
+        }
+
+        return search(setOf(0), setOf(0)).sum()
     }
 }

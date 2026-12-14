@@ -11,4 +11,9 @@ class RhythmicFactoryTest {
     fun sample1star1() {
         assertEquals(4268, sample.star1())
     }
+
+    @Test
+    fun sample1star2() {
+        assertEquals(35332647, sample.star2())
+    }
 }
